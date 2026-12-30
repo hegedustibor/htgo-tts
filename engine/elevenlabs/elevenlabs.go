@@ -62,8 +62,8 @@ const (
 	// speech requests go to <base URL>/text-to-speech/<voice ID>/stream.
 	DefaultBaseURL = "https://api.elevenlabs.io/v1"
 
-	// DefaultVoice is the voice that New uses without WithVoice: George, the
-	// voice of the service's own quick start.
+	// DefaultVoice is the voice that New uses without WithVoice: Eldrin,
+	// ElevenLabs' official Infinity replacement for the retiring George voice.
 	DefaultVoice = VoiceGeorge
 
 	// DefaultModel is the model that New uses without WithModel; it is also
@@ -86,38 +86,43 @@ const (
 )
 
 // Voice is the ID of a voice, the voice_id of the API, for example
-// "JBFqnCBsd6RMkjVDRZzb". The constants below are the premade voices that
-// every account has. The ID of any other voice, one cloned or designed in the
+// "6WwXjDDEMyNmFG95zycZ". The constants below map to ElevenLabs' official
+// Infinity replacements for the Default voices expiring on December 31, 2026
+// (note: Voice Library voices require a paid ElevenLabs plan over the API).
+// The ID of any other voice, one cloned or designed in the
 // account or one added from the voice library, comes from the voices endpoint
 // of the API, GET /v1/voices, or from the voice's page in the ElevenLabs app,
 // and is used as Voice("id").
 type Voice string
 
-// The premade voices of the service, as GET /v1/voices lists them. All of
-// them speak English natively; the multilingual models speak the other
-// languages with them.
+// Preset voice IDs updated to ElevenLabs' official Infinity replacements for
+// the Default voices retiring on December 31, 2026. Constant names are kept
+// for backwards compatibility. All speak English natively; the multilingual
+// models speak the other languages with them.
 const (
-	VoiceAdam    Voice = "pNInz6obpgDQGcFmaJgB" // Adam: dominant, firm; American man, middle-aged
-	VoiceAlice   Voice = "Xb7hH8MSUJpSbSDYk0k2" // Alice: clear, engaging educator; British woman, middle-aged
-	VoiceBella   Voice = "hpp4J3VqNfWAUOO0d1Us" // Bella: professional, bright, warm; American woman, middle-aged
-	VoiceBill    Voice = "pqHfZKP75CvOlQylNhV4" // Bill: wise, mature, balanced; American man, old
-	VoiceBrian   Voice = "nPczCjzI2devNBz1zQrb" // Brian: deep, resonant and comforting; American man, middle-aged
-	VoiceCallum  Voice = "N2lVS1w4EtoT3dr4eOWO" // Callum: husky trickster; American man, middle-aged
-	VoiceCharlie Voice = "IKne3meq5aSn9XLyUdCD" // Charlie: deep, confident, energetic; Australian man, young
-	VoiceChris   Voice = "iP95p4xoKVk53GoZ742B" // Chris: charming, down-to-earth; American man, middle-aged
-	VoiceDaniel  Voice = "onwK4e9ZLuTAKqWW03F9" // Daniel: steady broadcaster; British man, middle-aged
-	VoiceEric    Voice = "cjVigY5qzO86Huf0OWal" // Eric: smooth, trustworthy; American man, middle-aged
-	VoiceGeorge  Voice = "JBFqnCBsd6RMkjVDRZzb" // George: warm, captivating storyteller; British man, middle-aged
-	VoiceHarry   Voice = "SOYHLrjzK2X1ezoPC6cr" // Harry: fierce warrior; American man, young
-	VoiceJessica Voice = "cgSgspJ2msm6clMCkdW9" // Jessica: playful, bright, warm; American woman, young
-	VoiceLaura   Voice = "FGY2WhTYpPnrIDTdsKH5" // Laura: enthusiast, quirky attitude; American woman, young
-	VoiceLiam    Voice = "TX3LPaxmHKxFdv7VOQHJ" // Liam: energetic social media creator; American man, young
-	VoiceLily    Voice = "pFZP5JQG7iQjIQuC4Bku" // Lily: velvety actress; British woman, middle-aged
-	VoiceMatilda Voice = "XrExE9yKIg1WjnnlVkGX" // Matilda: knowledgeable, professional; American woman, middle-aged
-	VoiceRiver   Voice = "SAz9YHcvj6GT2YYXdXww" // River: relaxed, neutral, informative; American, middle-aged
-	VoiceRoger   Voice = "CwhRBWXzGAHq8TQ4Fs17" // Roger: laid-back, casual, resonant; American man, middle-aged
-	VoiceSarah   Voice = "EXAVITQu4vr4xnSDxMaL" // Sarah: mature, reassuring, confident; American woman, young
-	VoiceWill    Voice = "bIHbv24MWmeRgasZH58o" // Will: relaxed optimist; American man, young
+	// Deprecated: Adam expires December 31, 2026 with no official 1:1 replacement.
+	VoiceAdam  Voice = "pNInz6obpgDQGcFmaJgB" // Adam (retiring Dec 31, 2026)
+	VoiceAlice Voice = "BFd5oBc2DDna33pSi4Gf" // Alicia (replaces Alice): clear, engaging educator; British woman, middle-aged
+	// Deprecated: Bella expires December 31, 2026 with no official 1:1 replacement.
+	VoiceBella   Voice = "hpp4J3VqNfWAUOO0d1Us" // Bella (retiring Dec 31, 2026)
+	VoiceBill    Voice = "FrS6cKLB1wg4WYgPa9GW" // Wyatt (replaces Bill): wise, mature, balanced; American man, old
+	VoiceBrian   Voice = "8dEUmyPMdDdK91vboYih" // Sawyer (replaces Brian): deep, resonant and comforting; American man, middle-aged
+	VoiceCallum  Voice = "5OSluWlAJntR1KG2pWaB" // Callum (Voice Library replacement): husky trickster; American man, middle-aged
+	VoiceCharlie Voice = "jSuBIjxMKhqIfb0wCK1F" // Baxter (replaces Charlie): deep, confident, energetic; Australian man, young
+	VoiceChris   Voice = "AaOhDHYJ1XLZk74lXhdE" // Caleb (replaces Chris): charming, down-to-earth; American man, middle-aged
+	VoiceDaniel  Voice = "fnYMz3F5gMEDGMWcH1ex" // Finley (replaces Daniel): steady broadcaster; British man, middle-aged
+	VoiceEric    Voice = "l7kNoIfnJKPg7779LI2t" // Eddie (replaces Eric): smooth, trustworthy; American man, middle-aged
+	VoiceGeorge  Voice = "6WwXjDDEMyNmFG95zycZ" // Eldrin (replaces George): warm, captivating storyteller; British man, middle-aged
+	VoiceHarry   Voice = "10NkTYmU7tSz3Kkl3Lex" // Kaelen (replaces Harry): fierce warrior; American man, young
+	VoiceJessica Voice = "g7LVvkPWALzPxOQbF6OE" // Jade (replaces Jessica): playful, bright, warm; American woman, young
+	VoiceLaura   Voice = "WQP7cQUF5aAS6Axh5yaa" // Elara (replaces Laura): enthusiast, quirky attitude; American woman, young
+	VoiceLiam    Voice = "ktkP7Nsj67dw2zcplQYt" // Lawrence (replaces Liam): energetic social media creator; American man, young
+	VoiceLily    Voice = "22N9cF8z0o7y23njdyaY" // Florence (replaces Lily): velvety actress; British woman, middle-aged
+	VoiceMatilda Voice = "QtY3JBOUKEB5xzrRfOKc" // Maisie (replaces Matilda): knowledgeable, professional; American woman, middle-aged
+	VoiceRiver   Voice = "dvbL7qkNGZY1IqPGZAjM" // Elowen (replaces River): relaxed, neutral, informative; American, middle-aged
+	VoiceRoger   Voice = "gOupLcAkjEnguROwi4oS" // Darian (replaces Roger): laid-back, casual, resonant; American man, middle-aged
+	VoiceSarah   Voice = "OZ0L6eISlOejga3XjDFt" // Talia (replaces Sarah): mature, reassuring, confident; American woman, young
+	VoiceWill    Voice = "7QN34D2r3hCNwbOYIeK0" // Warren (replaces Will): relaxed optimist; American man, young
 )
 
 // Model is the ID of a model, the model_id of the API, for example
@@ -477,7 +482,7 @@ func (e *Engine) Format() engine.Format { return e.format }
 
 // Fingerprint identifies the voice, the model and every setting that changes
 // the sound: "elevenlabs-<voice ID>-<model>", for example
-// "elevenlabs-JBFqnCBsd6RMkjVDRZzb-eleven_multilingual_v2", followed by "-"
+// "elevenlabs-6WwXjDDEMyNmFG95zycZ-eleven_multilingual_v2", followed by "-"
 // and the output format's name when WithOutputFormat chose one other than the
 // default for the format, and by "-" and the first eight hex digits of the
 // SHA-256 hash of the stability, the similarity, the style, the speaker
