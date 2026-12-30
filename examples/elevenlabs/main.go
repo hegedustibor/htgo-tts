@@ -4,7 +4,7 @@
 // characters, to its account:
 //
 //	export ELEVENLABS_API_KEY=...
-//	go run ./examples/elevenlabs -voice EXAVITQu4vr4xnSDxMaL -model eleven_flash_v2_5 "Szia, világ!"
+//	go run ./examples/elevenlabs -voice OZ0L6eISlOejga3XjDFt -model eleven_flash_v2_5 "Szia, világ!"
 //	go run ./examples/elevenlabs -save audio/szia.mp3 "Szia, világ!"
 //
 // The multilingual models read the text in its own language; -language
@@ -34,7 +34,7 @@ func main() {
 }
 
 func run() error {
-	voice := flag.String("voice", string(elevenlabs.DefaultVoice), "voice ID, such as JBFqnCBsd6RMkjVDRZzb (George) or EXAVITQu4vr4xnSDxMaL (Sarah)")
+	voice := flag.String("voice", string(elevenlabs.DefaultVoice), "voice ID, such as 6WwXjDDEMyNmFG95zycZ (Eldrin) or OZ0L6eISlOejga3XjDFt (Talia)")
 	model := flag.String("model", string(elevenlabs.DefaultModel), "model, such as eleven_multilingual_v2, eleven_flash_v2_5 or eleven_v4")
 	language := flag.String("language", "", "language to enforce, an ISO 639-1 code such as hu or de")
 	speed := flag.Float64("speed", 0, "speaking speed from 0.7 to 1.2; 0 keeps the voice's own pace")

@@ -823,14 +823,14 @@ func TestBaseURL(t *testing.T) {
 		if e.err != nil {
 			t.Fatal(e.err)
 		}
-		want := "https://api.elevenlabs.io/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb/stream?output_format=mp3_44100_128"
+		want := "https://api.elevenlabs.io/v1/text-to-speech/6WwXjDDEMyNmFG95zycZ/stream?output_format=mp3_44100_128"
 		if got := e.endpoint(); got != want {
 			t.Errorf("endpoint = %q, want %q", got, want)
 		}
 	})
 	t.Run("data residency", func(t *testing.T) {
 		e := New(WithKey(testKey), WithBaseURL("https://api.eu.residency.elevenlabs.io/v1"), WithVoice(VoiceSarah), WithFormat(engine.FormatPCM))
-		want := "https://api.eu.residency.elevenlabs.io/v1/text-to-speech/EXAVITQu4vr4xnSDxMaL/stream?output_format=pcm_24000"
+		want := "https://api.eu.residency.elevenlabs.io/v1/text-to-speech/OZ0L6eISlOejga3XjDFt/stream?output_format=pcm_24000"
 		if got := e.endpoint(); got != want {
 			t.Errorf("endpoint = %q, want %q", got, want)
 		}
@@ -1001,10 +1001,10 @@ func TestFingerprint(t *testing.T) {
 	}
 
 	plain := fingerprint()
-	if want := "elevenlabs-JBFqnCBsd6RMkjVDRZzb-eleven_multilingual_v2"; plain != want {
+	if want := "elevenlabs-6WwXjDDEMyNmFG95zycZ-eleven_multilingual_v2"; plain != want {
 		t.Errorf("default Fingerprint() = %q, want %q", plain, want)
 	}
-	if got, want := fingerprint(WithVoice(VoiceSarah), WithModel(ModelFlashV25)), "elevenlabs-EXAVITQu4vr4xnSDxMaL-eleven_flash_v2_5"; got != want {
+	if got, want := fingerprint(WithVoice(VoiceSarah), WithModel(ModelFlashV25)), "elevenlabs-OZ0L6eISlOejga3XjDFt-eleven_flash_v2_5"; got != want {
 		t.Errorf("Fingerprint() = %q, want %q", got, want)
 	}
 	// The format is the extension of the cached file, not part of the name.
